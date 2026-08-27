@@ -8,6 +8,7 @@ developer_key.pem
 *.iq
 *.mir
 bin/
+gen/
 
 # ============ 本机 / IDE 配置 ============
 .vscode/
