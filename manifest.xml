@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <!--
+        经典指针表盘 Classic Analog（Garmin Forerunner 255 系列）
+        - type="watchface"   表示这是一个表盘应用
+        - entry="AnalogFaceApp"  对应 source/AnalogFaceApp.mc 里的入口类
+        - launcherIcon       表盘图标（手机上显示用）
+        - minApiLevel="3.0.0"  兼容 CIQ 3.0 以上（255 出厂即 CIQ 4.0+，放心）
+        - 以后要发布到 Connect IQ 商店时，把 id 换成佳明开发者后台分配的应用 ID
+    -->
+    <iq:application id="a3e8f2c1-4d5b-4f6a-9c7e-2b8d0f1a3c5e" type="watchface" name="@Strings.AppName" entry="AnalogFaceApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.0.0">
+        <iq:products>
+            <iq:product id="fr255"/>
+        </iq:products>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+            <iq:language>zho</iq:language>
+        </iq:languages>
+    </iq:application>
+</iq:manifest>
