@@ -5,6 +5,7 @@ developer_key.pem
 # ============ 构建产物 ============
 *.prg
 *.prg.debug.xml
+*-settings.json
 *.iq
 *.mir
 bin/

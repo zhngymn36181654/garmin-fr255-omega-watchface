@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # 一键预览表盘：编译(fr255) + 启动模拟器 + 推送
 # 用法：在项目目录下运行  ./preview.sh
-# 说明：模拟器只认 fr255（不是 fr255_sim），这里用与真机一致的目标构建
 set -e
 cd "$(dirname "$0")"
 
@@ -18,12 +17,20 @@ fi
 echo "→ 编译表盘 (fr255)..."
 "$SDK_DIR/bin/monkeyc" -d fr255 -w -f monkey.jungle -o ClassicAnalog.prg -y developer_key.der
 
+# 清理旧的推流进程
+pkill -f "com.garmin.monkeybrains.monkeydodeux" 2>/dev/null || true
+
 if ! pgrep -f "bin/simulato[r]" >/dev/null; then
     echo "→ 启动模拟器..."
-    nohup "$SDK_DIR/bin/simulator" > /tmp/sim-preview.log 2>&1 & disown
-    sleep 6
+    "$SDK_DIR/bin/simulator" &
+    for i in $(seq 1 15); do
+        if ss -tlpn 2>/dev/null | grep -q "1234"; then
+            break
+        fi
+        sleep 1
+    done
+    sleep 2
 fi
 
 echo "→ 推送到模拟器..."
-nohup "$SDK_DIR/bin/monkeydo" ClassicAnalog.prg fr255 > /tmp/monkeydo-preview.log 2>&1 & disown
-echo "✔ 完成！请看模拟器窗口（关掉模拟器窗口即结束预览）"
+"$SDK_DIR/bin/monkeydo" ClassicAnalog.prg fr255

@@ -1,4 +1,5 @@
 <drawables xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <bitmap id="LauncherIcon" filename="launcher_icon.svg" dithering="none" />
-    <bitmap id="OmegaSymbol" filename="omega_symbol.png" />
+    <bitmap id="OmegaLogoWhite" filename="omega_logo_white.png" />
+    <bitmap id="BgSeamasterBlue" filename="bg_seamaster_blue.png" />
 </drawables>
